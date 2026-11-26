@@ -1,26 +1,38 @@
+users={"chandan":{"password":"chan","balance":10000000000},
+       "user1":{"password":"pass1","balance":10000},
+       "user2":{"password":"pass2","balance":20000}}
 class ATM:
-    def __init__(self,balance):
-        self__balance=balance
+    def __init__(self,balance,users):
+        self.balance=balance
+        self.users=users
+    def user_login(self):
+            username=input("enter your username:")
+            password=input("enter your password:")
+            if username in self.users and self.users[username]["password"]==password:
+                print("login successfull")        
+            else:
+                print("invalid username or password")
     def check_balance(self):
-        print(self.__balance)
-    def withdraw(self,balance):
-        if amount>self__balance:
+        print(self.balance)
+    def withdraw(self,withdraw_amount):
+        if withdraw_amount>self.balance:
             print("insufficient amount")
         else:
-            self__balance-=amount
+            self.balance=self.balance-withdraw_amount
             print("withdrawal successful")
+print("user login")
 while True:
     print("welcome to the ATM")
     print("1.check balance")
     print("2.withdraw")
     choice=int(input("enter your choice:"))
     if choice==1:
-        atm=ATM(10000)
-        atm.check_balance()
+        ATM.check_balance()
     elif choice==2:
-        atm=ATM(10000)
-        amount=int(input("enter the amount to withdraw:"))
-        atm.withdraw(10000)
+        withdrawal_amount=int(input("enter amount to withdraw"))
+        ATM.withdraw()
     print("thank you for using the ATM")
     if input("do you want to continue? (yes/no)")=="no":
         break
+
+              
