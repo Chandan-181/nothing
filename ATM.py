@@ -21,7 +21,7 @@ class ATM:
         if amount<=0:
             print("invalid amount")
         elif amount<=self.users[self.current_user]["balance"]:
-            self.users[self.current_users]["balance"]-=amount
+            self.users[self.current_user]["balance"]-=amount
             print("withdrawal successfull")
             self.check_balance()
         else:
@@ -46,9 +46,11 @@ while True:
         atm.check_balance()
         
     elif choice==2:
-        atm.deposit()
+        amount=int(input("enter amount to deposit:"))
+        atm.deposit(amount)
     elif choice==3:
-        atm.withdraw()
+        amount=int(input("enter amount to withdraw:"))
+        atm.withdraw(amount)
     elif choice==4:
         print("quiting...")
         break
