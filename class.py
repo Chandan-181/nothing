@@ -1,13 +1,17 @@
-class book:
-    def __init__(self,title,author,year=-1):
-        self.title=title
-        self.author=author
-        self.year=year
-    def show_book(self):
-        print(f"title:{self.title},author:{self.author},year:{self.year}")
-book1=book("python","john",2022)
-book2=book("java","smith",2021)
-book3=book("c++","alice")  # This will use the default year value of -1
-book1.show_book()
-book2.show_book()
-book3.show_book()
+class bankaccount:
+    def __init__(self,acc_no,balance):
+        self.__acc_no=acc_no
+        self.__balance=balance
+    def check_balance(self):
+        print(f"{self.__balance}")
+    def deposit(self,amount):
+        self.__balance+=amount
+    def withdraw(self,amount):
+        if self.__balance<amount:
+            print("insufficient funds")
+            return
+        self.__balance-=amount
+        print(f"withdraw successful - balance:{self.__balance}")
+a=bankaccount(acc_no=123,balance=1000)
+a.deposit(100)
+a.check_balance()
